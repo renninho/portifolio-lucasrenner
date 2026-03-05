@@ -1,0 +1,177 @@
+/* Definindo variáveis de cores para facilitar a manutenção */
+:root {
+    --cor-fundo: #f4f4f9;
+    --cor-texto: #333333;
+    --cor-primaria: #0056b3;
+    --cor-secundaria: #ffffff;
+    --cor-hover: #003d82;
+}
+
+/* Reset básico para remover margens e preenchimentos padrão dos navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Estilo do corpo da página */
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    /* Comportamento de rolagem suave para as âncoras do menu */
+    scroll-behavior: smooth;
+}
+
+/* Cabeçalho fixo no topo com sombra para destacar do fundo */
+header {
+    background-color: var(--cor-primaria);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Estilização do menu de navegação utilizando Flexbox para centralizar */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 15px 0;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: var(--cor-secundaria);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+/* Efeito ao passar o mouse sobre os links do menu */
+nav ul li a:hover {
+    color: #cce5ff;
+}
+
+/* Configuração padrão para todas as seções do site */
+section {
+    /* Altura mínima da tela para cada seção e padding-top para o conteúdo não ficar escondido atrás do menu fixo */
+    min-height: 100vh;
+    padding: 100px 20px 50px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+h2 {
+    color: var(--cor-primaria);
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+}
+
+/* Estilização dos blocos de projeto dentro do Portfólio */
+.projeto {
+    background-color: var(--cor-secundaria);
+    border-left: 5px solid var(--cor-primaria);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.projeto:hover {
+    transform: translateX(5px);
+}
+
+.projeto h3 {
+    margin-bottom: 10px;
+    color: var(--cor-primaria);
+}
+
+/* Estilização do Formulário de Contato usando Flexbox */
+form {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cor-secundaria);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Estilo das caixas de texto do formulário */
+input, textarea {
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* Estilo do botão de envio */
+button {
+    background-color: var(--cor-primaria);
+    color: var(--cor-secundaria);
+    border: none;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--cor-hover);
+}
+
+/* Rodapé da página */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-secundaria);
+}
+/* --- Estilos da Seção Sobre Mim (Foto e Texto) --- */
+.sobre-conteudo {
+    display: flex;
+    align-items: center; /* Centraliza a foto e o texto verticalmente */
+    justify-content: center;
+    gap: 40px; /* Cria um espaço entre a foto e o texto */
+    flex-wrap: wrap; /* Faz o conteúdo empilhar se a tela for pequena (celular) */
+}
+
+.minha-foto {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%; /* Deixa a imagem perfeitamente redonda */
+    object-fit: cover; /* Evita que a foto fique esticada ou achatada */
+    border: 5px solid var(--cor-primaria); /* Borda com a cor principal do site */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra leve */
+}
+
+.sobre-texto {
+    flex: 1; /* Faz o texto ocupar o espaço restante */
+    min-width: 300px; /* Garante que o texto não fique espremido no celular */
+    text-align: justify;
+}
